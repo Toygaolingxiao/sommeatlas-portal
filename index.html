@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Somme Atlas｜選ぶための地図を描く、小さな工房。</title>
-<meta name="description" content="高江が運営する小さな工房。ブランド米のデータベース、妊娠・子育ての情報、人生シミュレーションゲームを公開しています。">
+<meta name="description" content="高江が運営する小さな工房。ブランド米110銘柄の味わいと由来の比較、妊活から育児までの手続きと準備の確認、人生シミュレーションゲームを公開しています。">
 <link rel="canonical" href="https://sommeatlas.com/">
 <meta name="google-adsense-account" content="ca-pub-3719155026592660">
 <meta property="og:type" content="website">
@@ -12,81 +12,220 @@
 <meta property="og:title" content="Somme Atlas｜選ぶための地図を描く、小さな工房。">
 <meta property="og:description" content="お米選び、妊娠と子育て、人生の分かれ道。高江が運営する3つのサイトの入口です。">
 <meta property="og:url" content="https://sommeatlas.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:light dark;--paper:#eef1ec;--sheet:#f9faf7;--ink:#1c2b33;--sub:#52636b;--line:#b9c4bf;--mark:#1f6a75}
-@media (prefers-color-scheme:dark){:root{--paper:#121a1f;--sheet:#1a242a;--ink:#e4ebe8;--sub:#a3b3b6;--line:#3a4a50;--mark:#7cc3c9}}
+:root{
+  color-scheme:light dark;
+  --paper:#e7ebe6;        /* 冷たい石色。Sprout の暖紙 #FAF6EE と温度で分ける */
+  --sheet:#f4f6f1;
+  --ink:#1d2926;
+  --sub:#4f5f58;
+  --line:#bcc6ba;
+  --line-strong:#87937f;
+  --mark:#1f5c50;
+  --shu:#a93224;          /* 朱は三角点ひとつだけ */
+  --serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP","Noto Serif CJK JP",serif;
+  --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP","Noto Sans CJK JP",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#121614;--sheet:#191e1b;--ink:#e6eae1;--sub:#a3aea1;--line:#36403a;--line-strong:#57655a;--mark:#8fc7b4;--shu:#e08a76}
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font:16px/1.85 "Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+body{background:var(--paper);color:var(--ink);font:16px/1.85 var(--sans);padding:18px}
 a{color:var(--mark);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
-header{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:56px 0 48px}
-header svg{position:absolute;right:-60px;top:-30px;width:360px;fill:none;stroke:var(--line);opacity:.8}
-header .wrap{position:relative}
-.logo{font-weight:700;color:var(--mark);letter-spacing:.04em}
-h1{font:600 clamp(1.7rem,6vw,2.6rem)/1.6 "Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;margin:20px 0 12px}
-h1 span{display:inline-block}
-h2{font:600 1.25rem "Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;margin:48px 0 16px}
-.works{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.work{background:var(--sheet);border:1px solid var(--line);padding:22px}
-.work h3{font-size:1.15rem}
-.fact{color:var(--sub);font-size:.9rem;margin:4px 0 14px}
-.small{grid-column:1/-1;background:none;border-style:dashed}
-ul{list-style:none}
-li{border-top:1px solid var(--line);padding:12px 0}
-footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 40px;font-size:.9rem;color:var(--sub)}
-footer a{margin-right:16px;display:inline-block}
-@media (max-width:560px){.works{grid-template-columns:1fr}}
+::selection{background:var(--mark);color:var(--sheet)}
+
+/* 地形図の図郭：二重線＋四隅の見当マーク＋辺の目盛り */
+.sheet{position:relative;max-width:1120px;margin:0 auto;border:1px solid var(--line-strong);background:var(--sheet)}
+.sheet::after{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+.corner{position:absolute;width:18px;height:18px;border:0 solid var(--line-strong);pointer-events:none;z-index:2}
+.corner.tl{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.corner.tr{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
+.corner.bl{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
+.corner.br{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+.ticks{position:absolute;left:0;right:0;height:7px;pointer-events:none;background:repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px 80px);opacity:.55}
+.ticks.top{top:0}.ticks.bottom{bottom:0;transform:scaleY(-1)}
+.inner{position:relative;padding:0 clamp(20px,5vw,64px)}
+
+/* ---- 表題部 ---- */
+header{position:relative;overflow:hidden;border-bottom:1px solid var(--line-strong);padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,68px)}
+.terrain{position:absolute;right:-230px;top:-150px;width:min(740px,112vw);height:auto;fill:none;stroke:var(--line);stroke-width:1}
+.terrain .index{stroke:var(--mark);stroke-width:1.6;opacity:.6}
+.terrain .route{stroke:var(--mark);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;opacity:.75}
+.terrain .summit{fill:var(--shu);stroke:none}
+.masthead{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.logo{font:700 1.05rem/1 var(--serif);letter-spacing:.14em;color:var(--ink)}
+.logo b{color:var(--mark);font-weight:700}
+.sheet-name{font-size:.8rem;color:var(--sub);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+h1{position:relative;font:600 clamp(2.3rem,7.2vw,4.4rem)/1.42 var(--serif);letter-spacing:.01em;margin:clamp(36px,6vw,64px) 0 0}
+h1 .l2{display:block;margin-left:clamp(1.2em,9vw,2.6em)}
+.lede{position:relative;margin:clamp(28px,4vw,44px) 0 0 clamp(0px,18vw,300px);max-width:30em}
+.lede p:first-child{font:600 1.06rem/1.9 var(--serif)}
+.lede .note{color:var(--sub);font-size:.92rem;margin-top:6px}
+
+/* ---- 凡例＝つくっているもの ---- */
+main{padding-bottom:8px}
+section{padding:clamp(40px,6vw,64px) 0 0}
+h2{font:600 1.3rem/1.5 var(--serif);display:flex;align-items:center;gap:16px}
+h2::before{content:"";width:9px;height:9px;background:var(--mark);flex:none}
+h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.works{list-style:none;margin-top:8px}
+.work{border-bottom:1px solid var(--line)}
+.work>a{display:grid;grid-template-columns:5.2rem 1fr auto;column-gap:clamp(14px,3vw,36px);align-items:start;padding:clamp(22px,3.4vw,34px) 4px;color:inherit;text-decoration:none}
+/* 凡例記号：分野の言葉＋線種（実線／破線／点線）で三站を区別する */
+.legend{padding-top:.55em}
+.legend .kind{display:block;font-size:.86rem;font-weight:700;letter-spacing:.12em;color:var(--ink)}
+.legend .swatch{display:block;width:2.6rem;margin-top:9px;border-top:3px solid var(--mark)}
+.legend .swatch.dashed{border-top-style:dashed}
+.legend .swatch.dotted{border-top-style:dotted;border-top-width:4px}
+.work h3{font:600 clamp(1.45rem,3.6vw,2.1rem)/1.4 var(--serif)}
+.work h3 .latin{font-size:.62em;letter-spacing:.06em;color:var(--sub);margin-left:.7em}
+.work h3:lang(zh-CN){font-family:"Songti SC","Noto Serif CJK SC","Noto Serif SC",serif}
+.work .desc{display:block;color:var(--ink);margin-top:6px;max-width:40em}
+.work .fact{display:block;color:var(--sub);font-size:.88rem;margin-top:8px;font-variant-numeric:tabular-nums}
+.work .fact b{color:var(--mark);font-weight:700}
+.work .go{display:inline-block;margin-top:10px;font-size:.92rem;font-weight:700;color:var(--mark);text-decoration:underline;text-underline-offset:3px}
+.work .domain{padding-top:.7em;font-size:.78rem;color:var(--sub);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.work>a:hover h3{color:var(--mark)}
+.work>a:hover .go{text-decoration-thickness:2px}
+.work:nth-child(2)>a{padding-left:clamp(4px,5vw,60px)}
+.work:nth-child(3)>a{padding-left:clamp(4px,10vw,120px)}
+
+/* ---- 大事にしていること ---- */
+.principles{list-style:none;margin-top:20px;max-width:44em}
+.principles li{position:relative;padding:13px 0 13px 2.2em;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.02rem}
+.principles li:first-child{border-top:none}
+.principles li::before{content:"";position:absolute;left:.4em;top:1.62em;width:7px;height:7px;background:var(--mark);transform:rotate(45deg)}
+
+/* ---- つくっている人 ---- */
+.maker{display:grid;grid-template-columns:minmax(0,34em) auto;gap:24px 64px;align-items:start;margin-top:20px}
+.maker .links{font-size:.94rem;line-height:2.1;white-space:nowrap}
+.maker .links a{display:block}
+
+footer{margin-top:clamp(48px,7vw,76px);border-top:1px solid var(--line-strong);padding:22px 0 34px;font-size:.88rem;color:var(--sub)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:14px}
+footer .colophon{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;font-variant-numeric:tabular-nums}
+
+@media (max-width:640px){
+  body{padding:10px}
+  .sheet::after{inset:4px}
+  .lede{margin-left:0}
+  h1{font-size:1.8rem;letter-spacing:0}
+  h1 .l2{margin-left:1.1em}
+  .work>a{grid-template-columns:4.4rem 1fr;column-gap:14px}
+  .work .domain{grid-column:2;padding-top:8px}
+  .work:nth-child(2)>a,.work:nth-child(3)>a{padding-left:4px}
+  .maker{grid-template-columns:1fr}
+  .terrain{right:-210px;top:-70px;opacity:.75}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="sheet">
+<span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+<span class="ticks top" aria-hidden="true"></span><span class="ticks bottom" aria-hidden="true"></span>
 <header>
-<svg viewBox="0 0 300 260" aria-hidden="true"><path d="M150 20c70 0 130 40 120 105s-60 120-135 110S30 190 35 130 80 20 150 20z"/><path d="M155 50c52 2 90 30 85 78s-45 85-100 78-77-35-73-77 35-81 88-79z"/><path d="M158 80c33 2 55 20 52 50s-28 52-62 48-46-22-44-48 20-52 54-50z"/><path d="M160 108c16 1 27 10 25 23s-13 23-29 21-22-11-20-23 10-22 24-21z"/></svg>
-<div class="wrap">
-<p class="logo">Somme Atlas</p>
-<h1><span>選ぶための地図を描く、</span><span>小さな工房。</span></h1>
-<p>お米選び、妊娠と子育て、人生の分かれ道。<br>高江が運営する3つのサイトの入口です。</p>
+<svg class="terrain" viewBox="0 0 640 520" aria-hidden="true" focusable="false">
+<path d="M300 6c110-18 226 22 288 104 56 74 60 174 12 258-52 90-158 142-262 132-98-9-184-68-220-152C82 264 88 168 142 98 184 44 238 16 300 6z"/>
+<path d="M322 52c92-12 188 24 238 94 44 62 46 146 4 216-46 76-136 118-224 108-80-9-150-60-180-130-28-68-20-148 26-206 36-46 84-74 136-82z"/>
+<path class="index" d="M344 98c72-8 146 24 184 80 34 50 34 118 0 174-38 60-112 92-182 82-62-9-114-50-136-104-20-52-12-114 26-158 30-36 68-66 108-74z"/>
+<path d="M364 142c52-4 104 22 130 64 24 38 22 90-4 130-30 44-86 66-138 56-46-9-84-42-98-82-13-38-4-84 26-114 24-27 54-50 84-54z"/>
+<path d="M382 182c34-1 66 18 82 46 15 28 12 64-8 92-22 30-62 44-98 35-32-8-56-32-64-62-7-28 2-60 24-80 18-19 40-29 64-31z"/>
+<path d="M398 218c19 1 36 13 44 30 8 18 4 40-10 55-15 16-39 22-59 14-18-7-30-23-32-41-2-17 6-35 20-45 11-9 24-14 37-13z"/>
+<path d="M412 248c9 1 17 8 20 17 3 10-1 21-9 27-8 7-20 8-29 3-8-5-12-14-11-23 1-9 7-17 15-21 5-2 9-3 14-3z"/>
+<path class="route" d="M414 286c-6 44-38 66-84 76-58 13-118 2-168 26-34 16-52 44-58 78"/>
+<path class="summit" d="M414 258l11 19h-22z"/>
+</svg>
+<div class="inner">
+<div class="masthead">
+<p class="logo">Somme <b>Atlas</b></p>
+<p class="sheet-name">sommeatlas.com</p>
+</div>
+<h1><span class="l1">選ぶための地図を描く、</span><span class="l2">小さな工房。</span></h1>
+<div class="lede">
+<p>お米選び、妊娠と子育て、人生の分かれ道。</p>
+<p class="note">高江が運営する3つのサイトの入口です。</p>
+</div>
 </div>
 </header>
-<main class="wrap">
-<h2>つくっているもの</h2>
-<div class="works">
-<article class="work">
-<h3>侍米師 KomeSomme</h3>
-<p class="fact">110銘柄を収録（2026年12月時点）</p>
-<p>ブランド米の味わいを調べて比べる、米選びの地図。</p>
-<p><a href="https://komesomme.jp/">侍米師を開く</a></p>
-</article>
-<article class="work">
-<h3>Sprout</h3>
-<p class="fact">176項目、三言語（2026年12月時点）</p>
-<p>妊娠・出産・子育ての流れをたどる地図。</p>
-<p><a href="https://sprout.sommeatlas.com/">Sproutを開く</a></p>
-</article>
-<article class="work small">
-<h3 lang="zh-CN">如果那年</h3>
-<p>あの年、別の道を選んでいたら。中国語の人生シミュレーションゲームです。</p>
-<p><a href="https://if-that-year.sommeatlas.com/">ゲームを開く</a></p>
-</article>
-</div>
 
-<h2>大事にしていること</h2>
-<ul>
+<main class="inner">
+<section aria-labelledby="works-h">
+<h2 id="works-h">つくっているもの</h2>
+<ul class="works">
+<li class="work">
+<a href="https://komesomme.jp/">
+<span class="legend"><span class="kind">お米</span><span class="swatch" aria-hidden="true"></span></span>
+<span class="main">
+<h3>侍米師<span class="latin">KomeSomme</span></h3>
+<span class="desc">ブランド米の味わいと由来を調べて、銘柄どうしを比べられます。</span>
+<span class="fact">収録 <b>110</b> 銘柄</span>
+<span class="go">銘柄を比べる</span>
+</span>
+<span class="domain">komesomme.jp</span>
+</a>
+</li>
+<li class="work">
+<a href="https://sprout.sommeatlas.com/">
+<span class="legend"><span class="kind">子育て</span><span class="swatch dashed" aria-hidden="true"></span></span>
+<span class="main">
+<h3>Sprout</h3>
+<span class="desc">妊活から育児まで、期限のある手続きと準備をステージ・月ごとに確認できます。</span>
+<span class="fact"><b>180</b> 項目以上・三言語</span>
+<span class="go">チェックリストを見る</span>
+</span>
+<span class="domain">sprout.sommeatlas.com</span>
+</a>
+</li>
+<li class="work">
+<a href="https://if-that-year.sommeatlas.com/">
+<span class="legend"><span class="kind">ゲーム</span><span class="swatch dotted" aria-hidden="true"></span></span>
+<span class="main">
+<h3 lang="zh-CN">如果那年</h3>
+<span class="desc">あの年、別の道を選んでいたらどうなっていたか。人生を生き直せます。</span>
+<span class="fact">中国語</span>
+<span class="go">別の人生を生きてみる</span>
+</span>
+<span class="domain">if-that-year.sommeatlas.com</span>
+</a>
+</li>
+</ul>
+</section>
+
+<section aria-labelledby="principles-h">
+<h2 id="principles-h">大事にしていること</h2>
+<ul class="principles">
 <li>順位や評価の指標は販売しません。</li>
 <li>提供を受けたサンプルは、提供品と明記します。</li>
 <li>確認できていないことは、確認したようには書きません。</li>
 </ul>
+</section>
 
-<h2>つくっている人</h2>
+<section aria-labelledby="maker-h">
+<h2 id="maker-h">つくっている人</h2>
+<div class="maker">
 <p>高江（Takae）。個人事業主です。製造業×AI、生産システム設計の仕事もしています。暮らしの中で調べにくいことを、たどれる形にしたくて作っています。</p>
-<p><a href="https://toygaolingxiao.github.io/">経歴と仕事を見る</a></p>
-<p>連絡先：<a href="mailto:contact.somme.app@gmail.com">contact.somme.app@gmail.com</a></p>
+<p class="links">
+<a href="https://toygaolingxiao.github.io/">経歴と仕事を見る</a>
+<a href="mailto:contact.somme.app@gmail.com">contact.somme.app@gmail.com</a>
+</p>
+</div>
+</section>
 </main>
+
 <footer>
-<div class="wrap">
-<p><a href="/privacy/">プライバシーポリシー</a><a href="https://komesomme.jp/">侍米師</a><a href="https://sprout.sommeatlas.com/">Sprout</a><a href="https://if-that-year.sommeatlas.com/">如果那年</a></p>
-<p>© 2026 Somme Atlas</p>
+<div class="inner">
+<nav aria-label="サイト">
+<a href="/privacy/">プライバシーポリシー</a>
+<a href="https://komesomme.jp/">侍米師</a>
+<a href="https://sprout.sommeatlas.com/">Sprout</a>
+<a href="https://if-that-year.sommeatlas.com/"><span lang="zh-CN">如果那年</span></a>
+</nav>
+<p class="colophon"><span>© 2026 Somme Atlas</span><span>sommeatlas.com</span></p>
 </div>
 </footer>
+</div>
 </body>
 </html>
