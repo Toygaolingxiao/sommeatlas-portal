@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Somme Atlas｜選ぶための地図を描く、小さな工房。</title>
-<meta name="description" content="高江が運営する小さな工房。ブランド米のデータベース、妊娠・子育ての情報、人生シミュレーションゲームを公開しています。">
+<meta name="description" content="高江が運営する小さな工房。ブランド米110銘柄の味わいと由来の比較、妊活から育児までの手続きと準備の確認、人生シミュレーションゲームを公開しています。">
 <link rel="canonical" href="https://sommeatlas.com/">
 <meta name="google-adsense-account" content="ca-pub-3719155026592660">
 <meta property="og:type" content="website">
@@ -16,19 +16,19 @@
 <style>
 :root{
   color-scheme:light dark;
-  --paper:#efefe8;        /* 石色の紙。Sprout の暖紙より一段冷たく、工房の門牌として静かに */
-  --sheet:#f7f7f1;
-  --ink:#222a25;
-  --sub:#55615a;
-  --line:#c3c8bc;
-  --line-strong:#8f978a;
-  --mark:#20584c;         /* 旧青緑と Sprout 深緑のあいだ */
+  --paper:#e7ebe6;        /* 冷たい石色。Sprout の暖紙 #FAF6EE と温度で分ける */
+  --sheet:#f4f6f1;
+  --ink:#1d2926;
+  --sub:#4f5f58;
+  --line:#bcc6ba;
+  --line-strong:#87937f;
+  --mark:#1f5c50;
   --shu:#a93224;          /* 朱は三角点ひとつだけ */
   --serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP","Noto Serif CJK JP",serif;
   --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP","Noto Sans CJK JP",sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#141816;--sheet:#1a1f1c;--ink:#e8eae2;--sub:#a7b0a6;--line:#39423c;--line-strong:#5b665e;--mark:#8fc7b4;--shu:#e08a76}
+  :root{--paper:#121614;--sheet:#191e1b;--ink:#e6eae1;--sub:#a3aea1;--line:#36403a;--line-strong:#57655a;--mark:#8fc7b4;--shu:#e08a76}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.85 var(--sans);padding:18px}
@@ -36,15 +36,23 @@ a{color:var(--mark);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
 ::selection{background:var(--mark);color:var(--sheet)}
 
-/* 地形図の図郭：外枠＋内枠の二重線 */
+/* 地形図の図郭：二重線＋四隅の見当マーク＋辺の目盛り */
 .sheet{position:relative;max-width:1120px;margin:0 auto;border:1px solid var(--line-strong);background:var(--sheet)}
 .sheet::after{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+.corner{position:absolute;width:18px;height:18px;border:0 solid var(--line-strong);pointer-events:none;z-index:2}
+.corner.tl{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.corner.tr{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
+.corner.bl{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
+.corner.br{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+.ticks{position:absolute;left:0;right:0;height:7px;pointer-events:none;background:repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px 80px);opacity:.55}
+.ticks.top{top:0}.ticks.bottom{bottom:0;transform:scaleY(-1)}
 .inner{position:relative;padding:0 clamp(20px,5vw,64px)}
 
 /* ---- 表題部 ---- */
 header{position:relative;overflow:hidden;border-bottom:1px solid var(--line-strong);padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,68px)}
-.terrain{position:absolute;right:-240px;top:-150px;width:min(720px,110vw);height:auto;fill:none;stroke:var(--line);stroke-width:1}
-.terrain .index{stroke:var(--mark);stroke-width:1.4;opacity:.55}
+.terrain{position:absolute;right:-230px;top:-150px;width:min(740px,112vw);height:auto;fill:none;stroke:var(--line);stroke-width:1}
+.terrain .index{stroke:var(--mark);stroke-width:1.6;opacity:.6}
+.terrain .route{stroke:var(--mark);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;opacity:.75}
 .terrain .summit{fill:var(--shu);stroke:none}
 .masthead{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .logo{font:700 1.05rem/1 var(--serif);letter-spacing:.14em;color:var(--ink)}
@@ -60,26 +68,29 @@ h1 .l2{display:block;margin-left:clamp(1.2em,9vw,2.6em)}
 main{padding-bottom:8px}
 section{padding:clamp(40px,6vw,64px) 0 0}
 h2{font:600 1.3rem/1.5 var(--serif);display:flex;align-items:center;gap:16px}
+h2::before{content:"";width:9px;height:9px;background:var(--mark);flex:none}
 h2::after{content:"";flex:1;border-top:1px solid var(--line)}
 .works{list-style:none;margin-top:8px}
-.work{position:relative;border-bottom:1px solid var(--line)}
-.work>a{display:grid;grid-template-columns:3.4rem 1fr auto;grid-template-areas:'no main fact' 'no go fact';column-gap:clamp(12px,3vw,36px);align-items:center;padding:clamp(22px,3.4vw,34px) 4px;color:inherit;text-decoration:none}
-.work .main{grid-area:main}
-.work .go{grid-area:go}
-.work .no{grid-area:no;font:700 1.55rem/1 var(--sans);color:var(--mark);text-align:center;opacity:.75}
+.work{border-bottom:1px solid var(--line)}
+.work>a{display:grid;grid-template-columns:5.2rem 1fr auto;column-gap:clamp(14px,3vw,36px);align-items:start;padding:clamp(22px,3.4vw,34px) 4px;color:inherit;text-decoration:none}
+/* 凡例記号：分野の言葉＋線種（実線／破線／点線）で三站を区別する */
+.legend{padding-top:.55em}
+.legend .kind{display:block;font-size:.86rem;font-weight:700;letter-spacing:.12em;color:var(--ink)}
+.legend .swatch{display:block;width:2.6rem;margin-top:9px;border-top:3px solid var(--mark)}
+.legend .swatch.dashed{border-top-style:dashed}
+.legend .swatch.dotted{border-top-style:dotted;border-top-width:4px}
 .work h3{font:600 clamp(1.45rem,3.6vw,2.1rem)/1.4 var(--serif)}
 .work h3 .latin{font-size:.62em;letter-spacing:.06em;color:var(--sub);margin-left:.7em}
 .work h3:lang(zh-CN){font-family:"Songti SC","Noto Serif CJK SC","Noto Serif SC",serif}
-.work .desc{display:block;color:var(--sub);margin-top:4px;max-width:34em}
-.work .fact{grid-area:fact;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.work .fact .num{display:block;font:600 clamp(1.7rem,4vw,2.4rem)/1.15 var(--serif);color:var(--mark)}
-.work .fact .unit{font-size:.82rem;color:var(--sub)}
-.work .fact .domain{display:block;font-size:.78rem;color:var(--sub);letter-spacing:.04em;margin-top:2px}
-.work .go{display:inline-block;justify-self:start;margin-top:8px;font-size:.9rem;color:var(--mark);text-decoration:underline;text-underline-offset:3px}
+.work .desc{display:block;color:var(--ink);margin-top:6px;max-width:40em}
+.work .fact{display:block;color:var(--sub);font-size:.88rem;margin-top:8px;font-variant-numeric:tabular-nums}
+.work .fact b{color:var(--mark);font-weight:700}
+.work .go{display:inline-block;margin-top:10px;font-size:.92rem;font-weight:700;color:var(--mark);text-decoration:underline;text-underline-offset:3px}
+.work .domain{padding-top:.7em;font-size:.78rem;color:var(--sub);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .work>a:hover h3{color:var(--mark)}
 .work>a:hover .go{text-decoration-thickness:2px}
-.work:nth-child(2)>a{padding-left:clamp(4px,6vw,72px)}
-.work:nth-child(3)>a{padding-left:clamp(4px,12vw,144px)}
+.work:nth-child(2)>a{padding-left:clamp(4px,5vw,60px)}
+.work:nth-child(3)>a{padding-left:clamp(4px,10vw,120px)}
 
 /* ---- 大事にしていること ---- */
 .principles{list-style:none;margin-top:20px;max-width:44em}
@@ -93,19 +104,17 @@ h2::after{content:"";flex:1;border-top:1px solid var(--line)}
 .maker .links a{display:block}
 
 footer{margin-top:clamp(48px,7vw,76px);border-top:1px solid var(--line-strong);padding:22px 0 34px;font-size:.88rem;color:var(--sub)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:10px}
-footer .colophon{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;font-variant-numeric:tabular-nums}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:14px}
+footer .colophon{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;font-variant-numeric:tabular-nums}
 
 @media (max-width:640px){
   body{padding:10px}
   .sheet::after{inset:4px}
   .lede{margin-left:0}
-  h1 .l2{margin-left:1.1em}
-  .work>a{grid-template-columns:2.4rem 1fr;grid-template-columns:2.4rem 1fr;grid-template-areas:'no main' 'no fact' 'no go';gap:4px 14px}
   h1{font-size:1.8rem;letter-spacing:0}
-  .work .no{font-size:1.35rem;padding-top:.35em}
-  .work .fact{text-align:left;margin-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;white-space:normal}
-  .work .fact .num{display:inline;font-size:1.5rem}
+  h1 .l2{margin-left:1.1em}
+  .work>a{grid-template-columns:4.4rem 1fr;column-gap:14px}
+  .work .domain{grid-column:2;padding-top:8px}
   .work:nth-child(2)>a,.work:nth-child(3)>a{padding-left:4px}
   .maker{grid-template-columns:1fr}
   .terrain{right:-210px;top:-70px;opacity:.75}
@@ -115,6 +124,8 @@ footer .colophon{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6
 </head>
 <body>
 <div class="sheet">
+<span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+<span class="ticks top" aria-hidden="true"></span><span class="ticks bottom" aria-hidden="true"></span>
 <header>
 <svg class="terrain" viewBox="0 0 640 520" aria-hidden="true" focusable="false">
 <path d="M300 6c110-18 226 22 288 104 56 74 60 174 12 258-52 90-158 142-262 132-98-9-184-68-220-152C82 264 88 168 142 98 184 44 238 16 300 6z"/>
@@ -124,7 +135,8 @@ footer .colophon{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6
 <path d="M382 182c34-1 66 18 82 46 15 28 12 64-8 92-22 30-62 44-98 35-32-8-56-32-64-62-7-28 2-60 24-80 18-19 40-29 64-31z"/>
 <path d="M398 218c19 1 36 13 44 30 8 18 4 40-10 55-15 16-39 22-59 14-18-7-30-23-32-41-2-17 6-35 20-45 11-9 24-14 37-13z"/>
 <path d="M412 248c9 1 17 8 20 17 3 10-1 21-9 27-8 7-20 8-29 3-8-5-12-14-11-23 1-9 7-17 15-21 5-2 9-3 14-3z"/>
-<path class="summit" d="M414 262l9 16h-18z"/>
+<path class="route" d="M414 286c-6 44-38 66-84 76-58 13-118 2-168 26-34 16-52 44-58 78"/>
+<path class="summit" d="M414 258l11 19h-22z"/>
 </svg>
 <div class="inner">
 <div class="masthead">
@@ -145,35 +157,38 @@ footer .colophon{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6
 <ul class="works">
 <li class="work">
 <a href="https://komesomme.jp/">
-<span class="no" aria-hidden="true">一</span>
+<span class="legend"><span class="kind">お米</span><span class="swatch" aria-hidden="true"></span></span>
 <span class="main">
 <h3>侍米師<span class="latin">KomeSomme</span></h3>
-<span class="desc">ブランド米の味わいを調べて比べる、米選びの地図。</span>
+<span class="desc">ブランド米の味わいと由来を調べて、銘柄どうしを比べられます。</span>
+<span class="fact">収録 <b>110</b> 銘柄</span>
+<span class="go">銘柄を比べる</span>
 </span>
-<span class="go">侍米師を開く</span>
-<span class="fact"><span class="num">110</span><span class="unit">銘柄を収録</span><span class="domain">komesomme.jp</span></span>
+<span class="domain">komesomme.jp</span>
 </a>
 </li>
 <li class="work">
 <a href="https://sprout.sommeatlas.com/">
-<span class="no" aria-hidden="true">二</span>
+<span class="legend"><span class="kind">子育て</span><span class="swatch dashed" aria-hidden="true"></span></span>
 <span class="main">
 <h3>Sprout</h3>
-<span class="desc">妊娠・出産・子育ての流れをたどる地図。</span>
+<span class="desc">妊活から育児まで、期限のある手続きと準備をステージ・月ごとに確認できます。</span>
+<span class="fact"><b>180</b> 項目以上・三言語</span>
+<span class="go">チェックリストを見る</span>
 </span>
-<span class="go">Sproutを開く</span>
-<span class="fact"><span class="num">180<span style="font-size:.55em">項目以上</span></span><span class="unit">三言語</span><span class="domain">sprout.sommeatlas.com</span></span>
+<span class="domain">sprout.sommeatlas.com</span>
 </a>
 </li>
 <li class="work">
 <a href="https://if-that-year.sommeatlas.com/">
-<span class="no" aria-hidden="true">三</span>
+<span class="legend"><span class="kind">ゲーム</span><span class="swatch dotted" aria-hidden="true"></span></span>
 <span class="main">
 <h3 lang="zh-CN">如果那年</h3>
-<span class="desc">あの年、別の道を選んでいたら。中国語の人生シミュレーションゲームです。</span>
+<span class="desc">あの年、別の道を選んでいたらどうなっていたか。人生を生き直せます。</span>
+<span class="fact">中国語</span>
+<span class="go">別の人生を生きてみる</span>
 </span>
-<span class="go">ゲームを開く</span>
-<span class="fact"><span class="unit">中国語</span><span class="domain">if-that-year.sommeatlas.com</span></span>
+<span class="domain">if-that-year.sommeatlas.com</span>
 </a>
 </li>
 </ul>
