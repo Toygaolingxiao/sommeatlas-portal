@@ -1,1 +1,1 @@
-{"$schema": "https://openapi.vercel.sh/vercel.json", "redirects": [{"destination": "https://komesomme.jp/$1", "permanent": true, "source": "/((?!privacy/|ads\\.txt$|robots\\.txt$|sitemap\\.xml$|favicon\\.svg$|apple-touch-icon\\.png$).+)"}]}
+{"$schema": "https://openapi.vercel.sh/vercel.json", "redirects": [{"destination": "https://komesomme.jp/$1", "permanent": true, "source": "/((?!privacy/|ads\\.txt$|robots\\.txt$|sitemap\\.xml$|favicon\\.svg$|apple-touch-icon\\.png$|logo-light\\.svg$|logo-inverted\\.svg$).+)"}]}
