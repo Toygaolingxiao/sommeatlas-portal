@@ -34,7 +34,7 @@
   :root{--paper:#121614;--sheet:#191e1b;--ink:#e6eae1;--sub:#a3aea1;--line:#36403a;--line-strong:#57655a;--mark:#8fc7b4;--shu:#e08a76}
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font:16px/1.85 var(--sans);padding:18px}
+body{background:var(--paper);color:var(--ink);font:16px/1.85 var(--sans);padding:18px 18px 30px}
 a{color:var(--mark);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
 ::selection{background:var(--mark);color:var(--sheet)}
@@ -92,12 +92,11 @@ h2::after{content:"";flex:1;border-top:1px solid var(--line)}
 .work .domain{padding-top:.7em;font-size:.78rem;color:var(--sub);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .work>a:hover h3{color:var(--mark)}
 .work>a:hover .go{text-decoration-thickness:2px}
-.work:nth-child(2)>a{padding-left:clamp(4px,5vw,60px)}
-.work:nth-child(3)>a{padding-left:clamp(4px,10vw,120px)}
+
 
 /* ---- 本文 ---- */
 .prose{margin-top:20px;max-width:44em}
-.prose p{margin-top:14px}
+.prose p{margin-top:14px;text-wrap:pretty}
 .prose p:first-child{margin-top:0}
 .updates{list-style:none;margin-top:20px;max-width:44em}
 .updates li{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
@@ -262,7 +261,7 @@ html.js .work.reveal.in .swatch{transform:scaleX(1)}
 <h2 id="updates-h">あゆみ</h2>
 <ul class="updates">
 <li><time datetime="2026-12-25">2026.12.25</time><span>Somme Atlasの入口ページを公開しました。</span></li>
-<li><time datetime="2026-12-18">2026.12.18</time><span>Sproutを公開しました。妊活から育児までの手続き181項目を三言語で読めます。</span></li>
+<li><time datetime="2026-12-18">2026.12.18</time><span>Sproutを公開しました。手続き181項目、三言語対応です。</span></li>
 <li><time datetime="2026-12">2026.12</time><span>侍米師の収録が110銘柄になりました。</span></li>
 <li><time datetime="2026-12">2026.12</time><span><span lang="zh-CN">如果那年</span>は v0.61.93 まで更新を続けています。</span></li>
 </ul>
