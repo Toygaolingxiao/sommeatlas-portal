@@ -160,17 +160,6 @@ html.js .work.reveal.in .swatch{transform:scaleX(1)}
 .work .go{background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;text-decoration:none;transition:background-size .2s var(--ease-quint)}
 .work>a:hover .go{background-size:100% 1px}
 .work>a:active{opacity:.72;transition:opacity .1s}
-/* 地图家具：竖排小字 / 比例尺 / 指北 / 图幅编号 */
-.vlabel{position:absolute;left:15px;top:150px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.34em;color:var(--sub);opacity:.75;z-index:2}
-.map-furniture{display:flex;align-items:center;gap:26px;margin-top:26px;color:var(--sub);font-size:11px;letter-spacing:.14em;font-variant-numeric:tabular-nums}
-.scalebar{display:inline-flex;align-items:flex-end;gap:0}
-.scalebar i{display:block;width:34px;height:5px;border:1px solid var(--line-strong);border-left:none}
-.scalebar i:first-child{border-left:1px solid var(--line-strong);background:var(--mark)}
-.scalebar i:nth-child(3){background:var(--mark)}
-.north{display:inline-flex;align-items:center;gap:6px}
-.north::before{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:11px solid var(--mark)}
-.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (max-width:640px){.vlabel{display:none}}
 @media (prefers-reduced-motion:reduce){
   h1 .l1,h1 .l2,.lede,.terrain path,.terrain .route,.terrain .summit{animation:none;opacity:1;stroke-dashoffset:0}
   .terrain .route{opacity:.75}
@@ -195,7 +184,6 @@ html.js .work.reveal.in .swatch{transform:scaleX(1)}
 <path class="route" d="M414 286c-6 44-38 66-84 76-58 13-118 2-168 26-34 16-52 44-58 78"/>
 <path class="summit" d="M414 258l11 19h-22z"/>
 </svg>
-<span class="vlabel" aria-hidden="true">選ぶための地図</span>
 <div class="inner">
 <div class="masthead">
 <p class="logo">Somme <b>Atlas</b></p>
@@ -205,7 +193,6 @@ html.js .work.reveal.in .swatch{transform:scaleX(1)}
 <div class="lede">
 <p>お米選び、妊娠と子育て、人生の分かれ道。</p>
 <p class="note">高江が運営する3つのサイトの入口です。</p>
-<div class="map-furniture" aria-hidden="true"><span class="scalebar"><i></i><i></i><i></i><i></i></span><span>0 ——— 3 sites</span><span class="north">N</span><span>図幅 SA-01</span></div>
 </div>
 </div>
 </header>
