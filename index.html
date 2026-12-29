@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://sommeatlas.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   color-scheme:light dark;
@@ -130,7 +131,22 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
   .maker{grid-template-columns:1fr}
   .terrain{right:-210px;top:-70px;opacity:.75}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- 軽い動效（原生・依存なし） ---- */
+:root{--ease-out-soft:cubic-bezier(.22,.61,.36,1)}
+h1 .l1,h1 .l2{animation:rise .9s var(--ease-out-soft) both}
+h1 .l2{animation-delay:.14s}
+.lede{animation:rise .9s var(--ease-out-soft) .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease-out-soft),transform .7s var(--ease-out-soft)}
+html.js .reveal.in{opacity:1;transform:none}
+.work>a{transition:transform .35s var(--ease-out-soft)}
+.work>a:hover{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){
+  h1 .l1,h1 .l2,.lede{animation:none}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .work>a{transition:none}
+  .work>a:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -166,7 +182,7 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 <section aria-labelledby="works-h">
 <h2 id="works-h">つくっているもの</h2>
 <ul class="works">
-<li class="work">
+<li class="work reveal">
 <a href="https://komesomme.jp/">
 <span class="legend"><span class="kind">お米</span><span class="swatch" aria-hidden="true"></span></span>
 <span class="main">
@@ -178,7 +194,7 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 <span class="domain">komesomme.jp</span>
 </a>
 </li>
-<li class="work">
+<li class="work reveal">
 <a href="https://sprout.sommeatlas.com/">
 <span class="legend"><span class="kind">子育て</span><span class="swatch dashed" aria-hidden="true"></span></span>
 <span class="main">
@@ -190,7 +206,7 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 <span class="domain">sprout.sommeatlas.com</span>
 </a>
 </li>
-<li class="work">
+<li class="work reveal">
 <a href="https://if-that-year.sommeatlas.com/">
 <span class="legend"><span class="kind">ゲーム</span><span class="swatch dotted" aria-hidden="true"></span></span>
 <span class="main">
@@ -205,7 +221,7 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 </ul>
 </section>
 
-<section aria-labelledby="about-h">
+<section class="reveal" aria-labelledby="about-h">
 <h2 id="about-h">この工房について</h2>
 <div class="prose">
 <p>Somme Atlasは、暮らしの中で「どれを選べばいいか分からない」場面に、調べた記録で答えるための小さな工房です。お米の銘柄選び、子どもを迎える準備、人生の分かれ道。どれも情報は多いのに、自分の条件に合う形で比べられる場所が少ない、という共通点があります。</p>
@@ -214,7 +230,7 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 </div>
 </section>
 
-<section aria-labelledby="principles-h">
+<section class="reveal" aria-labelledby="principles-h">
 <h2 id="principles-h">大事にしていること</h2>
 <ul class="principles">
 <li>選ぶ人の側に立って比べます。順位も評価も、調べた結果だけで決めます。</li>
@@ -223,7 +239,7 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 </ul>
 </section>
 
-<section aria-labelledby="updates-h">
+<section class="reveal" aria-labelledby="updates-h">
 <h2 id="updates-h">更新記録</h2>
 <ul class="updates">
 <li><time datetime="2026-12-25">2026.12.25</time><span>Somme Atlasの入口ページを公開しました。ロゴは、Sの筆の終点に朱色の点を置いた形に定めました。</span></li>
@@ -232,7 +248,7 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 </ul>
 </section>
 
-<section aria-labelledby="maker-h">
+<section class="reveal" aria-labelledby="maker-h">
 <h2 id="maker-h">つくっている人</h2>
 <div class="maker">
 <p>高江（Takae）。個人事業主です。製造業×AI、生産システム設計の仕事もしています。暮らしの中で調べにくいことを、たどれる形にしたくて作っています。</p>
@@ -256,5 +272,23 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 </div>
 </footer>
 </div>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        var sib=[].indexOf.call(en.target.parentNode.children,en.target);
+        en.target.style.transitionDelay=(Math.min(sib,3)*90)+'ms';
+        en.target.classList.add('in');io.unobserve(en.target);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
