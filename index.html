@@ -94,6 +94,15 @@ h2::after{content:"";flex:1;border-top:1px solid var(--line)}
 .work:nth-child(2)>a{padding-left:clamp(4px,5vw,60px)}
 .work:nth-child(3)>a{padding-left:clamp(4px,10vw,120px)}
 
+/* ---- 本文 ---- */
+.prose{margin-top:20px;max-width:44em}
+.prose p{margin-top:14px}
+.prose p:first-child{margin-top:0}
+.updates{list-style:none;margin-top:20px;max-width:44em}
+.updates li{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.updates li:first-child{border-top:none}
+.updates time{color:var(--sub);font-size:.88rem;font-variant-numeric:tabular-nums;padding-top:.15em}
+
 /* ---- 大事にしていること ---- */
 .principles{list-style:none;margin-top:20px;max-width:44em}
 .principles li{position:relative;padding:13px 0 13px 2.2em;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.02rem}
@@ -162,7 +171,7 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 <span class="legend"><span class="kind">お米</span><span class="swatch" aria-hidden="true"></span></span>
 <span class="main">
 <h3>侍米師<span class="latin">KomeSomme</span></h3>
-<span class="desc">ブランド米の味わいと由来を調べて、銘柄どうしを比べられます。</span>
+<span class="desc">全国のブランド米について、味わいの傾向、開発の経緯、産地と価格帯を調べて記録しています。「甘い米がいい」「冷めてもおいしい米は」といった選び方から、銘柄どうしを横に並べて比べられます。好みを伝えると候補を絞る相談機能もあります。</span>
 <span class="fact">収録 <b>110</b> 銘柄</span>
 <span class="go">銘柄を比べる</span>
 </span>
@@ -174,8 +183,8 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 <span class="legend"><span class="kind">子育て</span><span class="swatch dashed" aria-hidden="true"></span></span>
 <span class="main">
 <h3>Sprout</h3>
-<span class="desc">妊活から育児まで、期限のある手続きと準備をステージ・月ごとに確認できます。</span>
-<span class="fact"><b>180</b> 項目以上・三言語</span>
+<span class="desc">日本で子どもを迎える家庭向けに、妊活・妊娠・出産・育児の各段階で必要になる手続きと準備を、期限とともに整理しています。母子手帳の交付から出生届、児童手当、保育園の申し込みまで、月ごとに「今やること」が分かります。日本語・中文・Englishの三言語で読めます。</span>
+<span class="fact"><b>181</b> 項目・三言語</span>
 <span class="go">チェックリストを見る</span>
 </span>
 <span class="domain">sprout.sommeatlas.com</span>
@@ -186,8 +195,8 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 <span class="legend"><span class="kind">ゲーム</span><span class="swatch dotted" aria-hidden="true"></span></span>
 <span class="main">
 <h3 lang="zh-CN">如果那年</h3>
-<span class="desc">あの年、別の道を選んでいたらどうなっていたか。人生を生き直せます。</span>
-<span class="fact">中国語</span>
+<span class="desc">1980年代・1990年代生まれの主人公として、進学、仕事、結婚といった分かれ道を選び直しながら一生をたどる、中国語の人生シミュレーションゲームです。選択の積み重ねで結末が変わります。登録不要で、ブラウザですぐ遊べます。</span>
+<span class="fact">中国語・v0.61.93</span>
 <span class="go">別の人生を生きてみる</span>
 </span>
 <span class="domain">if-that-year.sommeatlas.com</span>
@@ -196,12 +205,30 @@ footer .colophon{display:flex;justify-content:space-between;align-items:center;f
 </ul>
 </section>
 
+<section aria-labelledby="about-h">
+<h2 id="about-h">この工房について</h2>
+<div class="prose">
+<p>Somme Atlasは、暮らしの中で「どれを選べばいいか分からない」場面に、調べた記録で答えるための小さな工房です。お米の銘柄選び、子どもを迎える準備、人生の分かれ道。どれも情報は多いのに、自分の条件に合う形で比べられる場所が少ない、という共通点があります。</p>
+<p>ここで公開しているサイトは、どれも実測と出典を土台にしています。銘柄の評価は開発背景や味覚の記録に基づいて順位づけし、手続きの期限や金額は自治体や国の公表資料で確認してから書きます。確かめられていないことは、確かめられていないと分かる形で示します。</p>
+<p>運営は個人事業主の高江（Takae）が行っています。大きな組織のメディアではなく、調べたことを長く使える記録として積み重ねていく場所です。</p>
+</div>
+</section>
+
 <section aria-labelledby="principles-h">
 <h2 id="principles-h">大事にしていること</h2>
 <ul class="principles">
 <li>選ぶ人の側に立って比べます。順位も評価も、調べた結果だけで決めます。</li>
 <li>根拠と一緒に書きます。確かめたこと、調べたこと、まだ分からないことを分けて示し、提供を受けたものは明記します。</li>
 <li>長く使える記録を積み重ねます。一時の話題より、来年も役に立つ地図を目指します。</li>
+</ul>
+</section>
+
+<section aria-labelledby="updates-h">
+<h2 id="updates-h">更新記録</h2>
+<ul class="updates">
+<li><time datetime="2026-12-25">2026.12.25</time><span>Somme Atlasの入口ページを公開しました。ロゴは、Sの筆の終点に朱色の点を置いた形に定めました。</span></li>
+<li><time datetime="2026-12-24">2026.12.24</time><span>侍米師の銘柄データと運営方針を整え、Sproutの三言語チェックリストを拡充しました。</span></li>
+<li><time datetime="2026-12-18">2026.12.18</time><span>Sproutを公開し、検索エンジンへの登録を始めました。</span></li>
 </ul>
 </section>
 
