@@ -13,182 +13,101 @@
 <meta property="og:title" content="Somme Atlas｜選ぶための地図。">
 <meta property="og:description" content="米を選ぶ。日本で子どもを迎える。別の人生を生きる。">
 <meta property="og:url" content="https://sommeatlas.com/">
-<meta property="og:image" content="https://sommeatlas.com/media/kome.webp">
+<meta property="og:image" content="https://sommeatlas.com/media/kome-vertical.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Somme Atlas｜選ぶための地図。">
 <meta name="twitter:description" content="米を選ぶ。日本で子どもを迎える。別の人生を生きる。">
-<meta name="twitter:image" content="https://sommeatlas.com/media/kome.webp">
+<meta name="twitter:image" content="https://sommeatlas.com/media/kome-vertical.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-:root{
-  color-scheme:light dark;
-  --paper:#e7ebe6;
-  --sheet:#f4f6f1;
-  --ink:#1d2926;
-  --sub:#4f5f58;
-  --line:#bcc6ba;
-  --line-strong:#87937f;
-  --mark:#1f5c50;
-  --shu:#a93224;
-  --serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP","Noto Serif CJK JP",serif;
-  --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP","Noto Sans CJK JP",sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#121614;--sheet:#191e1b;--ink:#e6eae1;--sub:#a3aea1;--line:#36403a;--line-strong:#57655a;--mark:#8fc7b4;--shu:#e08a76}
-}
 *{box-sizing:border-box;margin:0;padding:0}
 html{line-break:strict}
 html:lang(ja){word-break:auto-phrase}
-body{background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);padding:18px 18px 30px;overflow-wrap:break-word}
-a{color:var(--mark);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
-::selection{background:var(--mark);color:var(--sheet)}
-.sheet{position:relative;max-width:1120px;margin:0 auto;border:1px solid var(--line-strong);background:var(--sheet)}
-.sheet::after{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
-.corner{position:absolute;width:18px;height:18px;border:0 solid var(--line-strong);pointer-events:none;z-index:2}
-.corner.tl{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
-.corner.tr{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
-.corner.bl{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
-.corner.br{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
-.ticks{position:absolute;left:0;right:0;height:7px;pointer-events:none;background:repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px 80px);opacity:.55}
-.ticks.top{top:0}.ticks.bottom{bottom:0;transform:scaleY(-1)}
-.inner{position:relative;padding:0 clamp(18px,4vw,48px)}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0 16px}
-.logo{font:700 1.05rem/1 var(--serif);letter-spacing:.14em;color:var(--ink);text-decoration:none}
-.logo b{color:var(--mark);font-weight:700}
-.tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.lang{display:flex;gap:4px}
-.lang button{appearance:none;border:1px solid transparent;background:none;color:var(--sub);font:600 12px/1 var(--sans);letter-spacing:.04em;padding:7px 9px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed="true"]{color:var(--ink);border-color:var(--line);background:var(--paper)}
-.tools a{color:var(--sub);font-size:13px;text-decoration:none;white-space:nowrap}
-.tools a:hover{color:var(--ink)}
-.hero{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line-strong);padding:clamp(36px,6vw,68px) 0 clamp(40px,6vw,64px)}
-.terrain{position:absolute;right:-210px;top:-140px;width:min(700px,108vw);height:auto;fill:none;stroke:var(--line);stroke-width:1;pointer-events:none}
-.terrain .index{stroke:var(--mark);stroke-width:1.6;opacity:.6}
-.terrain .route{stroke:var(--mark);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;opacity:.75}
-.terrain .summit{fill:var(--shu);stroke:none}
-h1{position:relative;font:600 clamp(2.4rem,7vw,4.6rem)/1.28 var(--serif);letter-spacing:.01em;max-width:12em}
-h1 .l2{display:block;margin-left:clamp(.8em,6vw,1.8em)}
-.lede{position:relative;margin-top:clamp(22px,3.4vw,34px);color:var(--sub);font:600 1.05rem/1.8 var(--serif);max-width:28em}
-.lede span{display:inline-block}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:clamp(22px,3.5vw,32px) 0 8px}
-.door{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--paper);color:inherit;text-decoration:none}
-.door:hover{border-color:var(--line-strong)}
-.door:hover h2{color:var(--mark)}
-.preview{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--sheet);border-bottom:1px solid var(--line)}
-.preview img{width:100%;height:100%;object-fit:cover;display:block}
-.door.ity .preview{background:#f6f3ec}
-.door.ity .preview img{object-fit:cover;object-position:center}
-.body{display:flex;flex-direction:column;gap:8px;padding:16px 16px 18px;flex:1}
-.kind{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
-.door h2{font:600 1.35rem/1.35 var(--serif);min-height:calc(1.35rem * 1.35 + 2px + .78rem * 1.3)}
-.door h2 .latin{display:block;margin-top:2px;font:500 .78rem/1.3 var(--sans);letter-spacing:.06em;color:var(--sub)}
-.door h2 .latin:empty{display:none}
-.door h2:lang(zh-CN),.door .task:lang(zh-CN){font-family:"Songti SC","Noto Serif CJK SC","Noto Serif SC",serif}
-.task{color:var(--ink);font-size:.95rem}
-.go{margin-top:auto;padding-top:8px;font-size:.92rem;font-weight:700;color:var(--mark)}
-footer{margin-top:28px;border-top:1px solid var(--line-strong);padding:20px 0 28px;font-size:.88rem;color:var(--sub)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:12px}
-footer a{color:var(--sub);text-decoration:none;white-space:nowrap}
-footer a:hover{color:var(--ink)}
-.colophon{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+html,body{min-height:100%;background:#efe4d2;color:#2a2118}
+body{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP","Noto Serif CJK JP",serif;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #2a2118;outline-offset:3px}
+.page{min-height:100dvh;display:grid;grid-template-columns:196px 1fr}
+.spine{min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 24px 22px;border-right:1px solid #cbbba4}
+.brand{writing-mode:vertical-rl;white-space:nowrap;flex-shrink:0;font-size:13px;letter-spacing:.22em;font-weight:700}
+h1{writing-mode:vertical-rl;white-space:nowrap;flex-shrink:0;font-size:clamp(48px,7.2vh,68px);font-weight:600;letter-spacing:.06em;line-height:1.08}
+html:lang(en) h1{writing-mode:horizontal-tb;white-space:normal;max-width:8.5em;font-size:28px;letter-spacing:.01em;line-height:1.2;text-align:center}
+.tools{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.lang{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.lang button{appearance:none;border:1px solid transparent;background:none;color:#6d5d4c;font:600 11px/1 "Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,sans-serif;letter-spacing:.04em;padding:6px 7px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:#2a2118;border-color:#cbbba4;background:#f6efe4}
+.about,.privacy{white-space:nowrap;font-size:12px;letter-spacing:.08em;color:#6d5d4c}
+.about:hover,.privacy:hover{color:#2a2118}
+.cols{min-height:100dvh;display:grid;grid-template-columns:repeat(3,1fr)}
+.col{position:relative;min-width:0;min-height:100dvh;overflow:hidden}
+.col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.kome img{object-position:center 18%}
+.sprout img{object-position:38% 16%}
+.ity img{object-position:center 28%}
+.veil{position:absolute;inset:auto 0 0 0;padding:72px 22px 24px;background:linear-gradient(to top,rgba(42,33,24,.82),rgba(42,33,24,0) 78%);color:#f6efe4}
+.col h2{font-size:clamp(28px,3vw,36px);font-weight:600;line-height:1.15;min-height:calc(1.15em + 6px + 12px * 1.3)}
+.col h2 .sub{display:block;margin-top:6px;font:500 12px/1.3 "Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,sans-serif;letter-spacing:.12em;opacity:.8}
+.col h2 .sub:empty{display:none}
+.col p{margin-top:10px;min-height:calc(14px * 1.55 * 2);font:400 14px/1.55 "Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,sans-serif}
+.col .go{display:inline-block;margin-top:12px;font:700 13px/1 "Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,sans-serif;border-bottom:1px solid #f6efe4;padding-bottom:2px}
+.col:hover .go{opacity:.86}
 @media (max-width:860px){
-  .doors{grid-template-columns:1fr}
-  .door{display:grid;grid-template-columns:minmax(112px,34%) 1fr}
-  .preview{aspect-ratio:auto;min-height:148px;border-bottom:0;border-right:1px solid var(--line)}
-  .door.ity .preview img{object-fit:cover;object-position:center 42%}
-  .body{padding:14px 14px 16px}
-  .terrain{right:-230px;top:-80px;opacity:.8}
-}
-@media (max-width:640px){
-  body{padding:10px}
-  .sheet::after{inset:4px}
-  h1{font-size:2.15rem}
-  h1 .l2{margin-left:.7em}
+  .page{grid-template-columns:1fr}
+  .spine{min-height:0;align-items:flex-start;gap:14px;padding:18px 18px 16px;border-right:0;border-bottom:1px solid #cbbba4}
+  .brand,h1,html:lang(en) h1{writing-mode:horizontal-tb;white-space:normal;max-width:none;text-align:left}
+  .brand{font-size:12px;letter-spacing:.18em}
+  h1,html:lang(en) h1{font-size:clamp(2rem,9vw,2.6rem);letter-spacing:.02em;line-height:1.2}
+  .tools{margin-top:0;align-items:flex-start}
+  .lang{justify-content:flex-start}
+  .cols{min-height:0;grid-template-columns:1fr}
+  .col{min-height:72dvh}
+  .veil{padding:64px 18px 20px}
+  .col p{min-height:0}
 }
 </style>
 </head>
 <body>
-<div class="sheet">
-<span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-<span class="ticks top" aria-hidden="true"></span><span class="ticks bottom" aria-hidden="true"></span>
-<div class="inner">
-<header class="topbar">
-<a class="logo" href="/">Somme <b>Atlas</b></a>
+<div class="page">
+<aside class="spine">
+<p class="brand">SOMME ATLAS</p>
+<h1 data-i18n="heading">選ぶための地図。</h1>
 <div class="tools">
 <div class="lang" role="group" aria-label="言語" data-i18n-aria="langGroup">
 <button type="button" data-lang="ja" aria-pressed="true">日本語</button>
 <button type="button" data-lang="zh" aria-pressed="false">中文</button>
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
 </div>
-<a href="/about/" data-i18n="about">このサイトについて</a>
+<a class="about" href="/about/" data-i18n="about">このサイトについて</a>
+<a class="privacy" href="/privacy/" data-i18n="privacy">プライバシーポリシー</a>
 </div>
-</header>
-</div>
-
-<section class="hero">
-<svg class="terrain" viewBox="0 0 640 520" aria-hidden="true" focusable="false">
-<path d="M300 6c110-18 226 22 288 104 56 74 60 174 12 258-52 90-158 142-262 132-98-9-184-68-220-152C82 264 88 168 142 98 184 44 238 16 300 6z"/>
-<path d="M322 52c92-12 188 24 238 94 44 62 46 146 4 216-46 76-136 118-224 108-80-9-150-60-180-130-28-68-20-148 26-206 36-46 84-74 136-82z"/>
-<path class="index" d="M344 98c72-8 146 24 184 80 34 50 34 118 0 174-38 60-112 92-182 82-62-9-114-50-136-104-20-52-12-114 26-158 30-36 68-66 108-74z"/>
-<path d="M364 142c52-4 104 22 130 64 24 38 22 90-4 130-30 44-86 66-138 56-46-9-84-42-98-82-13-38-4-84 26-114 24-27 54-50 84-54z"/>
-<path d="M382 182c34-1 66 18 82 46 15 28 12 64-8 92-22 30-62 44-98 35-32-8-56-32-64-62-7-28 2-60 24-80 18-19 40-29 64-31z"/>
-<path d="M398 218c19 1 36 13 44 30 8 18 4 40-10 55-15 16-39 22-59 14-18-7-30-23-32-41-2-17 6-35 20-45 11-9 24-14 37-13z"/>
-<path d="M412 248c9 1 17 8 20 17 3 10-1 21-9 27-8 7-20 8-29 3-8-5-12-14-11-23 1-9 7-17 15-21 5-2 9-3 14-3z"/>
-<path class="route" d="M414 286c-6 44-38 66-84 76-58 13-118 2-168 26-34 16-52 44-58 78"/>
-<path class="summit" d="M414 258l11 19h-22z"/>
-</svg>
-<div class="inner">
-<h1><span class="l1">選ぶための</span><span class="l2">地図。</span></h1>
-<p class="lede"><span data-i18n="lede1">米を選ぶ。</span> <span data-i18n="lede2">日本で子どもを迎える。</span> <span data-i18n="lede3">別の人生を生きる。</span></p>
-</div>
-</section>
-
-<div class="inner">
-<main>
-<section class="doors" aria-label="公開しているサイト" data-i18n-aria="products">
-<a class="door" data-product="kome" href="https://komesomme.jp/">
-<span class="preview"><img src="/media/kome.webp" alt="" width="1200" height="750"></span>
-<span class="body">
-<span class="kind" data-i18n="komeKind">お米</span>
-<h2><span data-i18n="komeName">侍米師</span><span class="latin" data-i18n="komeLatin">KomeSomme</span></h2>
-<span class="task" data-i18n="komeTask">ブランド米を、味わいから比べる。</span>
+</aside>
+<main class="cols" aria-label="公開しているサイト" data-i18n-aria="products">
+<a class="col kome" href="https://komesomme.jp/">
+<img src="/media/kome-vertical.jpg" alt="" width="900" height="1600">
+<div class="veil">
+<h2><span data-i18n="komeName">侍米師</span><span class="sub" data-i18n="komeLatin">KomeSomme</span></h2>
+<p data-i18n="komeTask">ブランド米を、味わいから比べる。</p>
 <span class="go" data-i18n="komeGo">銘柄を比べる</span>
-</span>
-</a>
-<a class="door" data-product="sprout" href="https://sprout.sommeatlas.com/ja">
-<span class="preview"><img src="/media/sprout.jpg" alt="" width="1200" height="750"></span>
-<span class="body">
-<span class="kind" data-i18n="sproutKind">子育て</span>
-<h2>Sprout</h2>
-<span class="task" data-i18n="sproutTask">日本で子どもを迎える手続きを、期限とともに確認する。</span>
-<span class="go" data-i18n="sproutGo">チェックリストを見る</span>
-</span>
-</a>
-<a class="door ity" data-product="ity" href="https://if-that-year.sommeatlas.com/">
-<span class="preview"><img src="/media/ity.png" alt="" width="1200" height="630"></span>
-<span class="body">
-<span class="kind" data-i18n="ityKind">ゲーム</span>
-<h2><span data-i18n="ityName" data-i18n-lang="ityLang" lang="zh-CN">如果那年</span></h2>
-<span class="task" data-i18n="ityTask">同じ運、違う選択で、別の人生を生きる。</span>
-<span class="go" data-i18n="ityGo">別の人生を生きてみる</span>
-</span>
-</a>
-</section>
-</main>
-
-<footer>
-<nav aria-label="サイト" data-i18n-aria="siteNav">
-<a href="/about/" data-i18n="about">このサイトについて</a>
-<a href="/privacy/" data-i18n="privacy">プライバシーポリシー</a>
-<a href="https://komesomme.jp/" data-i18n="komeName">侍米師</a>
-<a data-sprout-link href="https://sprout.sommeatlas.com/ja">Sprout</a>
-<a href="https://if-that-year.sommeatlas.com/"><span data-i18n="ityName" data-i18n-lang="ityLang" lang="zh-CN">如果那年</span></a>
-</nav>
-<p class="colophon"><span>© 2026 Somme Atlas</span><span>sommeatlas.com</span></p>
-</footer>
 </div>
+</a>
+<a class="col sprout" data-product="sprout" href="https://sprout.sommeatlas.com/ja">
+<img src="/media/sprout-vertical.jpg" alt="" width="900" height="1600">
+<div class="veil">
+<h2>Sprout<span class="sub" data-i18n="sproutKind">子育て</span></h2>
+<p data-i18n="sproutTask">日本で子どもを迎える手続きを、期限とともに確認する。</p>
+<span class="go" data-i18n="sproutGo">チェックリストを見る</span>
+</div>
+</a>
+<a class="col ity" href="https://if-that-year.sommeatlas.com/">
+<img src="/media/ity-vertical.jpg" alt="" width="900" height="1600">
+<div class="veil">
+<h2><span data-i18n="ityName" data-i18n-lang="ityLang" lang="zh-CN">如果那年</span><span class="sub" data-i18n="ityKind">ゲーム</span></h2>
+<p data-i18n="ityTask">同じ運、違う選択で、別の人生を生きる。</p>
+<span class="go" data-i18n="ityGo">別の人生を生きてみる</span>
+</div>
+</a>
+</main>
 </div>
 <script>
 (function(){
@@ -198,13 +117,8 @@ footer a:hover{color:var(--ink)}
       title:"Somme Atlas｜選ぶための地図。",
       description:"侍米師、Sprout、如果那年。米を選ぶ。日本で子どもを迎える。別の人生を生きる。",
       ogDescription:"米を選ぶ。日本で子どもを迎える。別の人生を生きる。",
+      heading:"選ぶための地図。",
       about:"このサイトについて",
-      heading1:"選ぶための",
-      heading2:"地図。",
-      lede1:"米を選ぶ。",
-      lede2:"日本で子どもを迎える。",
-      lede3:"別の人生を生きる。",
-      komeKind:"お米",
       komeName:"侍米師",
       komeLatin:"KomeSomme",
       komeTask:"ブランド米を、味わいから比べる。",
@@ -213,28 +127,22 @@ footer a:hover{color:var(--ink)}
       sproutTask:"日本で子どもを迎える手続きを、期限とともに確認する。",
       sproutGo:"チェックリストを見る",
       sproutHref:"https://sprout.sommeatlas.com/ja",
-      ityKind:"ゲーム",
       ityName:"如果那年",
       ityLang:"zh-CN",
+      ityKind:"ゲーム",
       ityTask:"同じ運、違う選択で、別の人生を生きる。",
       ityGo:"別の人生を生きてみる",
       privacy:"プライバシーポリシー",
       langGroup:"言語",
-      products:"公開しているサイト",
-      siteNav:"サイト"
+      products:"公開しているサイト"
     },
     zh:{
       htmlLang:"zh-CN",
       title:"Somme Atlas｜选择用的地图。",
       description:"侍米师、Sprout、如果那年。选米。在日本生养孩子。过另一种人生。",
       ogDescription:"选米。在日本生养孩子。过另一种人生。",
+      heading:"选择用的地图。",
       about:"关于本站",
-      heading1:"选择用的",
-      heading2:"地图。",
-      lede1:"选米。",
-      lede2:"在日本生养孩子。",
-      lede3:"过另一种人生。",
-      komeKind:"米",
       komeName:"侍米师",
       komeLatin:"KomeSomme",
       komeTask:"按味道比较品牌米。",
@@ -243,28 +151,22 @@ footer a:hover{color:var(--ink)}
       sproutTask:"在日本生孩子、带孩子要办的手续，按期限核对。",
       sproutGo:"查看清单",
       sproutHref:"https://sprout.sommeatlas.com/zh",
-      ityKind:"游戏",
       ityName:"如果那年",
       ityLang:"zh-CN",
+      ityKind:"游戏",
       ityTask:"同样的运气，不同的选择，过另一种人生。",
       ityGo:"过另一种人生",
       privacy:"隐私政策",
       langGroup:"语言",
-      products:"公开的网站",
-      siteNav:"网站"
+      products:"公开的网站"
     },
     en:{
       htmlLang:"en",
       title:"Somme Atlas | A map for choosing.",
       description:"KomeSomme, Sprout, and If That Year. Choose rice. Have a baby in Japan. Live another life.",
       ogDescription:"Choose rice. Have a baby in Japan. Live another life.",
+      heading:"A map for choosing.",
       about:"About",
-      heading1:"A map for",
-      heading2:"choosing.",
-      lede1:"Choose rice.",
-      lede2:"Have a baby in Japan.",
-      lede3:"Live another life.",
-      komeKind:"Rice",
       komeName:"KomeSomme",
       komeLatin:"",
       komeTask:"Compare brand-name rice by taste.",
@@ -273,15 +175,14 @@ footer a:hover{color:var(--ink)}
       sproutTask:"Check the paperwork for having a baby in Japan, with deadlines.",
       sproutGo:"Open the checklist",
       sproutHref:"https://sprout.sommeatlas.com/en",
-      ityKind:"Game",
       ityName:"If That Year",
       ityLang:"en",
+      ityKind:"Game",
       ityTask:"Same luck, different choices, another life.",
       ityGo:"Live another life",
       privacy:"Privacy",
       langGroup:"Language",
-      products:"Published sites",
-      siteNav:"Site"
+      products:"Published sites"
     }
   };
   function pick(){
@@ -302,11 +203,6 @@ footer a:hover{color:var(--ink)}
     document.title=t.title;
     var desc=document.querySelector('meta[name="description"]');
     if(desc) desc.setAttribute("content", t.description);
-    document.querySelector("h1 .l1").textContent=t.heading1;
-    document.querySelector("h1 .l2").textContent=t.heading2;
-    document.querySelector('[data-i18n="lede1"]').textContent=t.lede1;
-    document.querySelector('[data-i18n="lede2"]').textContent=t.lede2;
-    document.querySelector('[data-i18n="lede3"]').textContent=t.lede3;
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var key=el.getAttribute("data-i18n");
       if(Object.prototype.hasOwnProperty.call(t, key)) el.textContent=t[key];
@@ -328,7 +224,7 @@ footer a:hover{color:var(--ink)}
       var el=document.querySelector(pair[0]);
       if(el) el.setAttribute("content", pair[1]);
     });
-    document.querySelectorAll('[data-product="sprout"],[data-sprout-link]').forEach(function(el){
+    document.querySelectorAll('[data-product="sprout"]').forEach(function(el){
       el.setAttribute("href", t.sproutHref);
     });
     document.querySelectorAll(".lang button").forEach(function(btn){
